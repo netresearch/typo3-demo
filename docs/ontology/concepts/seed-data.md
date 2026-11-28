@@ -39,5 +39,5 @@ flowchart LR
 
 | Relation | Target | Evidence file | Evidence text | Status |
 |---|---|---|---|---|
-| `implementedBy` | `data/db.sql.gz` | `.github/workflows/export-seed.yml` | `name: Export DB Seed` | asserted |
+| `implementedBy` | `data/db.sql.gz` | `compose.yml` | `- ./data/db.sql.gz:/seed/db.sql.gz:ro` | asserted |
 | `implementedBy` | `data/fileadmin` | `docker/web/Dockerfile` | `COPY data/fileadmin/ /seed/fileadmin/` | asserted |

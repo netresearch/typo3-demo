@@ -43,7 +43,7 @@ flowchart LR
 |---|---|---|---|---|
 | `uses` | [Container image](container-image.md) | `.github/workflows/update.yml` | `workflows: ["Build"]` | asserted |
 | `uses` | [Extension seed](extension-seed.md) | `.github/workflows/update.yml` | `docker compose version make update` | asserted |
-| `uses` | [TYPO3 demo instance](demo-instance.md) | `.github/workflows/update.yml` | `name: Deploy (Update)` | asserted |
+| `uses` | [TYPO3 demo instance](demo-instance.md) | `.github/workflows/update.yml` | `cd /opt/typo3-demo` | asserted |
 | `uses` | [Seed data](seed-data.md) | `.github/workflows/install.yml` | `make reset make up` | asserted |
 | `uses` | [Site package](site-package.md) | `Makefile` | `@rc=0; $(TYPO3) demo:schema:remove-leftovers` | asserted |
 | `uses` | [netresearch/nr-llm](extensions/nr-llm.md) | `Makefile` | `$(TYPO3) nrllm:usecasepack:install "$$pack"` | asserted |
