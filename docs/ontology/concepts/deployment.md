@@ -10,7 +10,7 @@ timestamp: 2026-11-28
 
 Deployment is GitOps-driven: a merge to `main` builds and pushes the container image, and the workflow "Deploy (Update)" runs after a successful build and updates the host with `make update`. Nobody edits the server by hand. Besides the containers, `make update` applies the extension seed, installs the nr-llm use-case packs, runs the upgrade wizards of nr-ai-search and removes the schema leftovers with a command of the site package.
 
-The workflow "Deploy (Fresh Install)", started by hand, first runs `make reset`, which deletes the volumes of the database and fileadmin, so the stack starts again from the seed data; then it runs `make update` like every deploy.
+The workflow "Deploy (Fresh Install)", started by hand, first runs `make reset`, which deletes the volumes of the database, fileadmin, `var` and `config` (so the next start generates `settings.php` again and applies the extension seed), so the stack starts again from the seed data; then it runs `make update` like every deploy.
 
 # Neighbours
 
@@ -46,5 +46,5 @@ flowchart LR
 | `uses` | [TYPO3 demo instance](demo-instance.md) | `.github/workflows/update.yml` | `cd /opt/typo3-demo` | asserted |
 | `uses` | [Seed data](seed-data.md) | `.github/workflows/install.yml` | `make reset make up` | asserted |
 | `uses` | [Site package](site-package.md) | `Makefile` | `@rc=0; $(TYPO3) demo:schema:remove-leftovers` | asserted |
-| `uses` | [netresearch/nr-llm](extensions/nr-llm.md) | `Makefile` | `$(TYPO3) nrllm:usecasepack:install "$$pack"` | asserted |
+| `uses` | [netresearch/nr-llm](extensions/nr-llm.md) | `Makefile` | `$(MAKE) install-usecase-packs` | asserted |
 | `uses` | [netresearch/nr-ai-search](extensions/nr-ai-search.md) | `Makefile` | `vendor/bin/typo3 upgrade:run nrAiSearch_rebuildIndexForSourceState` | asserted |
