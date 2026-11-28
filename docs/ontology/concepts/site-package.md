@@ -48,5 +48,5 @@ flowchart LR
 
 # Notes
 
-- The `partOf` row cites the demo site package only; `composer.lock` names `netresearch/falkenquell-site` in the same way.
+- The `partOf` row cites the copy of `packages/` in the runtime stage of `docker/web/Dockerfile`, which brings both site packages into the image. `COPY packages/ packages/` alone occurs twice, once in the builder stage and once in the runtime stage, so the evidence includes the line before it.
 - `uses` nr-browser-ai: the site set `netresearch/demo-site` depends on the set `netresearch/browser-ai`, which brings the rendering of the browser assistant. The other extensions the site set depends on are not modelled here.
