@@ -13,7 +13,7 @@ The extension seed is `data/seed-extensions.sql` with `data/seed-falkenquell.sql
 # Not to be confused with
 
 - The seed data (`data/db.sql.gz`), which is imported only into an empty database.
-- The records the container entrypoint writes on start (`docker/web/entrypoint.sh`), whose tables only `extension:setup` creates.
+- The records the container entrypoint writes on start (`docker/web/entrypoint.sh`), which cannot be in this file, mostly because their tables exist only after `extension:setup`.
 
 # Neighbours
 
@@ -60,5 +60,5 @@ flowchart LR
 
 # Notes
 
-- The image carries a copy of both files in `data/`, which the container entrypoint applies on the first boot. A deploy applies the files of the host's checkout through `make seed-extensions`, so a deploy applies the version of the commit it rolls out either way.
+- The image carries a copy of both files in `data/`. On the first boot the container entrypoint applies its copy of `data/seed-extensions.sql`; `data/seed-falkenquell.sql` reaches the database only through `make seed-extensions`. A deploy runs `make seed-extensions` with the files of the host's checkout, which Deploy (Update) fast-forwards to the commit it rolls out.
 - The nr-llm records the file seeds are concepts of the nr-llm bundle: the AI budgets of the demo editors, among them the small budget of `redakteur_ki`, are [user budgets](https://github.com/netresearch/t3x-nr-llm/blob/main/docs/ontology/concepts/user-budget.md), and the skills with their sources and approvals are [skills](https://github.com/netresearch/t3x-nr-llm/blob/main/docs/ontology/concepts/skill.md).

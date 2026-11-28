@@ -12,7 +12,7 @@ The seed data is the database dump `data/db.sql.gz` and the files in `data/filea
 
 The files differ from the dump: the image carries them in `/seed/fileadmin`, and the container entrypoint syncs them into the fileadmin volume on every start, not only into an empty one. It adds every file the volume lacks and never overwrites a file uploaded through the backend, and it refreshes the directories the repository owns outright (the extension icons, images and diagrams and `user_upload/repurpose`), so a changed file there reaches the live instance with the next deploy.
 
-Most records the extensions need come from the extension seed. The container entrypoint writes further records on start, those whose tables only `extension:setup` creates.
+Most records the extensions need come from the extension seed. The container entrypoint writes further records on start, those that cannot be in the extension seed.
 
 # Neighbours
 

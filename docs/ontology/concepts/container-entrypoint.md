@@ -1,14 +1,16 @@
 ---
 type: Instance Component
 title: "Container entrypoint"
-description: "docker/web/entrypoint.sh: run by the web container on every start; writes the TYPO3 settings, syncs fileadmin and seeds records that the extension seed cannot hold."
+description: "docker/web/entrypoint.sh: run by the web container on every start; writes the TYPO3 configuration, syncs fileadmin and seeds records that cannot be in the extension seed."
 status: draft
 timestamp: 2026-11-28
 ---
 
 # Definition
 
-The container entrypoint is `docker/web/entrypoint.sh`, the `ENTRYPOINT` of the container image. Only the service `web` runs it: every other application service sets its own `entrypoint:` in `compose.yml` and starts after `web` is healthy. On every start it waits for the database, writes `settings.php` and `additional.php` (among them the Valkey cache backends), syncs the files of the seed data into the fileadmin volume and runs `extension:setup`. It also writes records to the database: on the first boot the extension seed, and on every start the records whose tables only `extension:setup` creates, such as the A2A server role of nr-llm, the index configuration of nr-ai-search, contexts, prompt snippets and categories.
+The container entrypoint is `docker/web/entrypoint.sh`, the `ENTRYPOINT` of the container image. Only the service `web` runs it: every other application service sets its own `entrypoint:` in `compose.yml` and starts after `web` is healthy. On every start it waits for the database, syncs the files of the seed data into the fileadmin volume, rewrites its blocks in `additional.php` and runs `extension:setup` and `data/seed-schema.sql`, the column types and indexes that `extension:setup` cannot derive. On the first boot, while `settings.php` does not exist, it generates `settings.php`, among it the Valkey cache backends, and applies `data/seed-extensions.sql` after `extension:setup`.
+
+It also writes records that cannot be in the extension seed, mostly because their tables or columns exist only after `extension:setup`: the A2A server role of nr-llm, demo contexts, nr_textdb records, the categories and prompt snippets of the editor actions, and the index configuration that nr-ai-search indexes with. The form assistant plugin of the Browser AI form page is created here because it refers to a form uid that exists only at boot. Each block runs on every start once `settings.php` exists and is idempotent: most create a record only when it is missing, and the index configuration is seeded only while nr-ai-search has no embedded chunks.
 
 # Not to be confused with
 
@@ -56,5 +58,5 @@ flowchart LR
 
 # Notes
 
-- The records that the entrypoint writes are not in `data/seed-extensions.sql` because their tables or columns exist only after `extension:setup`; a change of such a record is made in `docker/web/entrypoint.sh`.
+- A change of a record that the entrypoint writes is made in `docker/web/entrypoint.sh`, not in `data/seed-extensions.sql`. A record that the entrypoint creates only when it is missing keeps its old value on the live instance.
 - No relation from the application container to the entrypoint: `web` runs it as the image default, so `compose.yml` has no line for it. The relation runs through the container image.
