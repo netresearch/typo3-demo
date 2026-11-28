@@ -23,8 +23,14 @@ python3 scripts/check-ontology.py docs/ontology --impact concepts/extensions/nr-
 
 ```text
 concepts/extensions/nr-llm
+concepts/app-container
+  via concepts/app-container uses concepts/extensions/nr-llm
+concepts/container-entrypoint
+  via concepts/container-entrypoint uses concepts/extensions/nr-llm
 concepts/demo-account
   via concepts/demo-account uses concepts/extensions/nr-llm
+concepts/deployment
+  via concepts/deployment uses concepts/extensions/nr-llm
 concepts/extension-seed
   via concepts/extension-seed uses concepts/extensions/nr-llm
 concepts/extensions/nr-ai-search
@@ -42,19 +48,11 @@ concepts/extensions/nr-repurpose
   via concepts/extensions/nr-repurpose uses concepts/extensions/nr-llm (hypothesis)
 concepts/extensions/t3-cowriter
   via concepts/extensions/t3-cowriter uses concepts/extensions/nr-llm (hypothesis)
-concepts/deployment
-  via concepts/extension-seed uses concepts/extensions/nr-llm
-  via concepts/deployment uses concepts/extension-seed
-concepts/app-container
-  via concepts/extensions/nr-llm partOf concepts/container-image
-  via concepts/app-container uses concepts/container-image
 concepts/demo-instance
-  via concepts/extensions/nr-llm partOf concepts/container-image
-  via concepts/app-container uses concepts/container-image
+  via concepts/app-container uses concepts/extensions/nr-llm
   via concepts/demo-instance uses concepts/app-container
 concepts/proxy
-  via concepts/extensions/nr-llm partOf concepts/container-image
-  via concepts/app-container uses concepts/container-image
+  via concepts/app-container uses concepts/extensions/nr-llm
   via concepts/proxy uses concepts/app-container
 Scope: only the relations this bundle models; coverage.md names what it leaves out.
 A test line names a test file that covers the concept; it does not show that the test ran.

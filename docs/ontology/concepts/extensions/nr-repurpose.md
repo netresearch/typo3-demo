@@ -21,14 +21,16 @@ flowchart LR
   n2["Container image"]
   n3["netresearch/nr-llm"]
   n4["netresearch/nr-vault"]
-  n5["Demo account"]
-  n6["Extension seed"]
+  n5["Application container"]
+  n6["Demo account"]
+  n7["Extension seed"]
   c -->|"implementedBy"| n1
   c -->|"partOf"| n2
   c -.->|"uses (hypothesis)"| n3
   c -.->|"uses (hypothesis)"| n4
   n5 -->|"uses"| c
   n6 -->|"uses"| c
+  n7 -->|"uses"| c
   classDef focus fill:#2F99A4,stroke:#15585E,color:#ffffff
   class c focus
 ```

@@ -19,10 +19,12 @@ flowchart LR
   c["Cache"]
   n1[/"compose.yml"/]
   n2["Application container"]
-  n3["TYPO3 demo instance"]
+  n3["Container entrypoint"]
+  n4["TYPO3 demo instance"]
   c -->|"implementedBy"| n1
-  n2 -.->|"uses (hypothesis)"| c
+  n2 -->|"uses"| c
   n3 -->|"uses"| c
+  n4 -->|"uses"| c
   classDef focus fill:#2F99A4,stroke:#15585E,color:#ffffff
   class c focus
 ```

@@ -19,8 +19,10 @@ flowchart LR
   c["netresearch/nr-browser-ai"]
   n1[/"composer.json"/]
   n2["Container image"]
+  n3["Site package"]
   c -->|"implementedBy"| n1
   c -->|"partOf"| n2
+  n3 -->|"uses"| c
   classDef focus fill:#2F99A4,stroke:#15585E,color:#ffffff
   class c focus
 ```

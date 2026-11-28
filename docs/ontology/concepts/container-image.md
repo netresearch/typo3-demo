@@ -20,17 +20,20 @@ flowchart LR
   n1["Composer manifest"]
   n2[/"docker/web/Dockerfile"/]
   n3[/".github/workflows/build.yml"/]
-  n4["netresearch/nr-ai-search"]
-  n5["netresearch/nr-browser-ai"]
-  n6["netresearch/nr-landingpage"]
-  n7["netresearch/nr-llm"]
-  n8["netresearch/nr-llm-compat"]
-  n9["netresearch/nr-mcp-agent"]
-  n10["netresearch/nr-repurpose"]
-  n11["netresearch/nr-vault"]
-  n12["netresearch/t3-cowriter"]
-  n13["Application container"]
-  n14["Deployment"]
+  n4["Container entrypoint"]
+  n5["Extension seed"]
+  n6["netresearch/nr-ai-search"]
+  n7["netresearch/nr-browser-ai"]
+  n8["netresearch/nr-landingpage"]
+  n9["netresearch/nr-llm"]
+  n10["netresearch/nr-llm-compat"]
+  n11["netresearch/nr-mcp-agent"]
+  n12["netresearch/nr-repurpose"]
+  n13["netresearch/nr-vault"]
+  n14["netresearch/t3-cowriter"]
+  n15["Site package"]
+  n16["Application container"]
+  n17["Deployment"]
   c -->|"derivedFrom"| n1
   c -->|"implementedBy"| n2
   c -->|"verifiedBy"| n3
@@ -43,8 +46,11 @@ flowchart LR
   n10 -->|"partOf"| c
   n11 -->|"partOf"| c
   n12 -->|"partOf"| c
-  n13 -->|"uses"| c
-  n14 -->|"uses"| c
+  n13 -->|"partOf"| c
+  n14 -->|"partOf"| c
+  n15 -->|"partOf"| c
+  n16 -->|"uses"| c
+  n17 -->|"uses"| c
   classDef focus fill:#2F99A4,stroke:#15585E,color:#ffffff
   class c focus
 ```
