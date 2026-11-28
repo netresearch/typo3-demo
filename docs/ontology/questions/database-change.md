@@ -24,14 +24,20 @@ python3 scripts/check-ontology.py docs/ontology --impact concepts/database
 ```text
 concepts/database
 concepts/app-container
-  via concepts/app-container uses concepts/database (hypothesis)
+  via concepts/app-container uses concepts/database
+concepts/container-entrypoint
+  via concepts/container-entrypoint uses concepts/database
 concepts/demo-account
   via concepts/demo-account uses concepts/database
 concepts/demo-instance
   via concepts/demo-instance uses concepts/database
 concepts/proxy
-  via concepts/app-container uses concepts/database (hypothesis)
+  via concepts/app-container uses concepts/database
   via concepts/proxy uses concepts/app-container
+concepts/container-image
+  via concepts/container-entrypoint uses concepts/database
+  via concepts/container-entrypoint partOf concepts/container-image
+  test .github/workflows/build.yml
 concepts/deployment
   via concepts/demo-instance uses concepts/database
   via concepts/deployment uses concepts/demo-instance

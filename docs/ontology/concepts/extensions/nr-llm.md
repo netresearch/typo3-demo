@@ -3,7 +3,7 @@ type: Installed Extension
 title: "netresearch/nr-llm"
 description: "The nr-llm extension as this instance installs it: LLM foundation: providers, models, configurations, chat, embeddings."
 status: draft
-timestamp: 2026-11-27
+timestamp: 2026-11-28
 ---
 
 # Definition
@@ -20,25 +20,31 @@ flowchart LR
   n1[/"composer.json"/]
   n2["Container image"]
   n3["netresearch/nr-vault"]
-  n4["Demo account"]
-  n5["Extension seed"]
-  n6["netresearch/nr-ai-search"]
-  n7["netresearch/nr-landingpage"]
-  n8["netresearch/nr-llm-compat"]
-  n9["netresearch/nr-mcp-agent"]
-  n10["netresearch/nr-repurpose"]
-  n11["netresearch/t3-cowriter"]
+  n4["Application container"]
+  n5["Container entrypoint"]
+  n6["Demo account"]
+  n7["Deployment"]
+  n8["Extension seed"]
+  n9["netresearch/nr-ai-search"]
+  n10["netresearch/nr-landingpage"]
+  n11["netresearch/nr-llm-compat"]
+  n12["netresearch/nr-mcp-agent"]
+  n13["netresearch/nr-repurpose"]
+  n14["netresearch/t3-cowriter"]
   c -->|"implementedBy"| n1
   c -->|"partOf"| n2
   c -.->|"uses (hypothesis)"| n3
   n4 -->|"uses"| c
   n5 -->|"uses"| c
-  n6 -.->|"uses (hypothesis)"| c
-  n7 -.->|"uses (hypothesis)"| c
-  n8 -.->|"uses (hypothesis)"| c
+  n6 -->|"uses"| c
+  n7 -->|"uses"| c
+  n8 -->|"uses"| c
   n9 -.->|"uses (hypothesis)"| c
   n10 -.->|"uses (hypothesis)"| c
   n11 -.->|"uses (hypothesis)"| c
+  n12 -.->|"uses (hypothesis)"| c
+  n13 -.->|"uses (hypothesis)"| c
+  n14 -.->|"uses (hypothesis)"| c
   classDef focus fill:#2F99A4,stroke:#15585E,color:#ffffff
   class c focus
 ```
@@ -54,3 +60,4 @@ flowchart LR
 # Notes
 
 - The `uses` rows are hypotheses: the `require` block of `netresearch/nr-llm` in `composer.lock` names `netresearch/nr-vault`, but the same constraint text occurs in several packages there, so no literal occurs exactly once.
+- The concepts inside the extension (providers, configurations, tasks, skills, user budgets) belong to the bundle of the extension: [nr-llm ontology](https://github.com/netresearch/t3x-nr-llm/tree/main/docs/ontology).

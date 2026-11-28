@@ -3,7 +3,7 @@ type: Instance Component
 title: "Composer manifest"
 description: "composer.json and composer.lock: which extensions the instance installs, in which versions."
 status: draft
-timestamp: 2026-11-27
+timestamp: 2026-11-28
 ---
 
 # Definition
@@ -29,4 +29,4 @@ flowchart LR
 
 | Relation | Target | Evidence file | Evidence text | Status |
 |---|---|---|---|---|
-| `implementedBy` | `composer.json` | `AGENTS.md` | `An extension update on the demo is always a full update` | asserted |
+| `implementedBy` | `composer.json` | `docker/web/Dockerfile` | `COPY composer.json composer.lock* patches.lock.json ./` | asserted |

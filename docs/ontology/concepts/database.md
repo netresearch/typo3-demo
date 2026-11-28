@@ -20,13 +20,15 @@ flowchart LR
   n1[/"compose.yml"/]
   n2["Seed data"]
   n3["Application container"]
-  n4["Demo account"]
-  n5["TYPO3 demo instance"]
+  n4["Container entrypoint"]
+  n5["Demo account"]
+  n6["TYPO3 demo instance"]
   c -->|"implementedBy"| n1
   c -->|"uses"| n2
-  n3 -.->|"uses (hypothesis)"| c
+  n3 -->|"uses"| c
   n4 -->|"uses"| c
   n5 -->|"uses"| c
+  n6 -->|"uses"| c
   classDef focus fill:#2F99A4,stroke:#15585E,color:#ffffff
   class c focus
 ```

@@ -20,9 +20,11 @@ flowchart LR
   n1[/"composer.json"/]
   n2["Container image"]
   n3["netresearch/nr-llm"]
+  n4["Application container"]
   c -->|"implementedBy"| n1
   c -->|"partOf"| n2
   c -.->|"uses (hypothesis)"| n3
+  n4 -->|"uses"| c
   classDef focus fill:#2F99A4,stroke:#15585E,color:#ffffff
   class c focus
 ```

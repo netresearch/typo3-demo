@@ -3,7 +3,7 @@ type: Instance Component
 title: "Demo account"
 description: "The backend accounts of the demo, among them the admin nr_admin and the AI editor redakteur_ki with a small AI budget."
 status: draft
-timestamp: 2026-11-27
+timestamp: 2026-11-28
 ---
 
 # Definition
@@ -33,7 +33,7 @@ flowchart LR
 
 | Relation | Target | Evidence file | Evidence text | Status |
 |---|---|---|---|---|
-| `uses` | [netresearch/nr-repurpose](extensions/nr-repurpose.md) | `data/seed-extensions.sql` | `grants an nrrepurpose option to redakteur_repurpose` | asserted |
-| `uses` | [netresearch/nr-llm](extensions/nr-llm.md) | `README.md` | `a non-admin with the AI Tasks module and a` | asserted |
-| `uses` | [Database](database.md) | `README.md` | `(run once after a fresh install or reset)` | asserted |
+| `uses` | [netresearch/nr-repurpose](extensions/nr-repurpose.md) | `data/seed-extensions.sql` | `SET subgroup = '3', groupMods = 'web_nrrepurpose', custom_options = ''` | asserted |
+| `uses` | [netresearch/nr-llm](extensions/nr-llm.md) | `data/seed-extensions.sql` | `max_cost_per_month = 0.5000, is_active = 1, hidden = 0, deleted = 0 WHERE uid = 9304 AND be_user = 1000;` | asserted |
+| `uses` | [Database](database.md) | `.github/workflows/reset-be-admin.yml` | `INSERT INTO be_users (pid, username, password, admin, tstamp, crdate)` | asserted |
 | `derivedFrom` | [Extension seed](extension-seed.md) | `data/seed-extensions.sql` | `WHERE uid = 1000 AND username = 'redakteur_ki' AND admin = 0` | asserted |
