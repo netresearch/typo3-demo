@@ -39,11 +39,11 @@ flowchart LR
 
 | Relation | Target | Evidence file | Evidence text | Status |
 |---|---|---|---|---|
-| `implementedBy` | `packages/netresearch-demo-site` | `composer.json` | `"netresearch/typo3-demo-site": "@dev",` | asserted |
-| `implementedBy` | `packages/falkenquell-site` | `composer.json` | `"netresearch/falkenquell-site": "@dev",` | asserted |
+| `implementedBy` | `packages/netresearch-demo-site` | `packages/netresearch-demo-site/composer.json` | `"name": "netresearch/typo3-demo-site",` | asserted |
+| `implementedBy` | `packages/falkenquell-site` | `packages/falkenquell-site/composer.json` | `"name": "netresearch/falkenquell-site",` | asserted |
 | `implementedBy` | `config/sites/default/config.yaml` | `config/sites/default/config.yaml` | `- netresearch/demo-site` | asserted |
 | `implementedBy` | `config/sites/falkenquell/config.yaml` | `config/sites/falkenquell/config.yaml` | `- netresearch/falkenquell` | asserted |
-| `partOf` | [Container image](container-image.md) | `composer.lock` | `"name": "netresearch/typo3-demo-site",` | asserted |
+| `partOf` | [Container image](container-image.md) | `docker/web/Dockerfile` | `COPY config/ config/ COPY packages/ packages/` | asserted |
 | `uses` | [netresearch/nr-browser-ai](extensions/nr-browser-ai.md) | `packages/netresearch-demo-site/Configuration/Sets/NetresearchDemo/config.yaml` | `- netresearch/browser-ai` | asserted |
 
 # Notes
