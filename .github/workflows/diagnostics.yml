@@ -202,6 +202,77 @@ jobs:
             q "nr-llm tool result sizes (all runs)" "SELECT JSON_VALUE(payload, '$.toolName') tool, COUNT(*) calls, SUM(JSON_VALUE(payload, '$.toolResultLength')) result_chars, ROUND(AVG(JSON_VALUE(payload, '$.toolResultLength'))) avg_chars, SUM(JSON_EXISTS(payload, '$.toolResult')) stored_results FROM tx_nrllm_agentrun_event WHERE kind = 'tool' GROUP BY tool WITH ROLLUP;"
             q "nr-llm tasks by input type" "SELECT input_type, COUNT(*) tasks, SUM(deleted = 0 AND hidden = 0) active FROM tx_nrllm_task GROUP BY input_type;"
 
+            # Checks after an update, in plain text: column names, package
+            # versions, counts and timestamps, never a log line itself (a log
+            # record can name content).
+            # logscan LABEL LITERAL reads log lines on stdin and prints how
+            # many lines it read, the time of the oldest, the matches of the
+            # literal and the time of the newest match, so a 0 can be told
+            # apart from an empty or rotated log. A docker log line starts with
+            # its RFC 3339 time; a TYPO3 log record with "Sun, 29 Nov 2026
+            # 16:07:12 +0000 [WARNING] ...", whose time is the text before " [".
+            # Other lines (the stack trace of a multi-line record, a blank
+            # line) carry no time: oldest is the first line that starts a
+            # record, and a match takes the time of the record it is in.
+            logscan() {
+              awk -v label="$1" -v pat="$2" '
+                /^[0-9][0-9][0-9][0-9]-/ { cur = substr($0, 1, index($0, " ") - 1) }
+                /^[A-Z][a-z][a-z], [0-9]/ { cur = substr($0, 1, index($0, " [") - 1) }
+                first == "" && cur != "" { first = cur }
+                index($0, pat) { n++; last = (cur != "" ? cur : "?") }
+                END { printf "%s: lines=%d oldest=%s matches=%d newest_match=%s\n", label, NR, (first != "" ? first : "-"), n, (n ? last : "-") }'
+            }
+            echo "===== container start times"
+            for s in web worker; do
+              printf '%s\t' "$s"
+              docker inspect -f '{{.State.StartedAt}}' "$(docker compose ps -q "$s")" 2>&1 || echo "not running"
+            done
+            # nr-repurpose 0.17.0 added run_token and run_claimed_at; a worker
+            # on a schema without them fails its first job. Column definitions
+            # only. The second query shows whether jobs have run with a claim.
+            q "nr-repurpose job columns" "SHOW COLUMNS FROM tx_nrrepurpose_domain_model_job;"
+            q "nr-repurpose jobs by status" "SELECT status, COUNT(*) jobs, SUM(run_token <> '') with_run_token, FROM_UNIXTIME(MAX(NULLIF(run_claimed_at, 0))) newest_claim FROM tx_nrrepurpose_domain_model_job GROUP BY status;"
+            # docker/web/entrypoint.sh prints "WARNING: extension:setup failed"
+            # to stderr, so it reaches the container log of web, not var/log.
+            # That log starts with the container (each deploy recreates it)
+            # and rotates at 3 x 10 MB.
+            echo "===== web container log: extension:setup failed"
+            docker compose logs -t --no-log-prefix web 2>&1 \
+              | logscan "web container log" "WARNING: extension:setup failed" || true
+            # nr-repurpose's worker checks the nr-llm timeouts against its run
+            # lease before its first job after a start, so a 0 can also mean no
+            # job has run since the worker started (see the times above). The
+            # second literal is the warning for a check that could not run.
+            # The worker logs through TYPO3's logger into the shared var/log;
+            # its container log is counted too. Each var/log file is scanned
+            # on its own: records of two files interleave in time, so one
+            # stream of all files would take oldest and newest from the wrong
+            # file. The label names the file, never its content.
+            echo "===== nr-repurpose timeout rule warnings"
+            logfiles=$(docker compose exec -T web sh -c 'ls var/log/*.log 2>/dev/null' || true)
+            [ -n "$logfiles" ] || echo "var/log: no *.log files"
+            for lit in "An nr-llm call can outlast the run lease" "The nr-llm provider limits could not be checked"; do
+              for f in $logfiles; do
+                docker compose exec -T web cat "$f" \
+                  | logscan "$f: $lit" "$lit" || true
+              done
+              docker compose logs -t --no-log-prefix worker 2>&1 \
+                | logscan "worker container log: $lit" "$lit" || true
+            done
+            # Installed netresearch packages, names and versions. The runtime
+            # image carries vendor/ but no composer binary, so the versions
+            # come from Composer's own InstalledVersions, the data composer
+            # show reads.
+            echo "===== netresearch packages (installed versions)"
+            docker compose exec -T -u www-data web php -r '
+              require "vendor/autoload.php";
+              foreach (\Composer\InstalledVersions::getInstalledPackages() as $p) {
+                $v = \Composer\InstalledVersions::getPrettyVersion($p);
+                if (str_starts_with($p, "netresearch/") && $v !== null) {
+                  echo $p, " ", $v, PHP_EOL;
+                }
+              }' 2>&1 | sort || true
+
             echo "DIAG-BEGIN"
             collect | gzip | enc
             echo
