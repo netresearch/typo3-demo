@@ -209,14 +209,18 @@ jobs:
             # many lines it read, the time of the oldest, the matches of the
             # literal and the time of the newest match, so a 0 can be told
             # apart from an empty or rotated log. A docker log line starts with
-            # its RFC 3339 time; a TYPO3 log line with "Sun, 29 Nov 2026
+            # its RFC 3339 time; a TYPO3 log record with "Sun, 29 Nov 2026
             # 16:07:12 +0000 [WARNING] ...", whose time is the text before " [".
+            # Other lines (the stack trace of a multi-line record, a blank
+            # line) carry no time: oldest is the first line that starts a
+            # record, and a match takes the time of the record it is in.
             logscan() {
               awk -v label="$1" -v pat="$2" '
-                function ts(line) { return (line ~ /^[0-9]/) ? substr(line, 1, index(line, " ") - 1) : substr(line, 1, index(line, " [") - 1) }
-                NR == 1 { first = ts($0) }
-                index($0, pat) { n++; last = ts($0) }
-                END { printf "%s: lines=%d oldest=%s matches=%d newest_match=%s\n", label, NR, (NR ? first : "-"), n, (n ? last : "-") }'
+                /^[0-9][0-9][0-9][0-9]-/ { cur = substr($0, 1, index($0, " ") - 1) }
+                /^[A-Z][a-z][a-z], [0-9]/ { cur = substr($0, 1, index($0, " [") - 1) }
+                first == "" && cur != "" { first = cur }
+                index($0, pat) { n++; last = (cur != "" ? cur : "?") }
+                END { printf "%s: lines=%d oldest=%s matches=%d newest_match=%s\n", label, NR, (first != "" ? first : "-"), n, (n ? last : "-") }'
             }
             echo "===== container start times"
             for s in web worker; do
