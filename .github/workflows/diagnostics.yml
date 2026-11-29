@@ -244,11 +244,18 @@ jobs:
             # job has run since the worker started (see the times above). The
             # second literal is the warning for a check that could not run.
             # The worker logs through TYPO3's logger into the shared var/log;
-            # its container log is counted too.
+            # its container log is counted too. Each var/log file is scanned
+            # on its own: records of two files interleave in time, so one
+            # stream of all files would take oldest and newest from the wrong
+            # file. The label names the file, never its content.
             echo "===== nr-repurpose timeout rule warnings"
+            logfiles=$(docker compose exec -T web sh -c 'ls var/log/*.log 2>/dev/null' || true)
+            [ -n "$logfiles" ] || echo "var/log: no *.log files"
             for lit in "An nr-llm call can outlast the run lease" "The nr-llm provider limits could not be checked"; do
-              docker compose exec -T web sh -c 'for f in $(ls -tr var/log/*.log 2>/dev/null); do cat "$f"; done' \
-                | logscan "var/log: $lit" "$lit" || true
+              for f in $logfiles; do
+                docker compose exec -T web cat "$f" \
+                  | logscan "$f: $lit" "$lit" || true
+              done
               docker compose logs -t --no-log-prefix worker 2>&1 \
                 | logscan "worker container log: $lit" "$lit" || true
             done
