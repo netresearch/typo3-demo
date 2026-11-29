@@ -1047,7 +1047,7 @@ Run these from the repo's **Actions** tab:
 | `Deploy (Fresh Install)` | Full reset + reinstall (wipes data — requires typing `yes`) |
 | `Reset BE Admin Password` | Reset a backend user's password to the `TYPO3_BE_ADMIN_PASSWORD` secret |
 | `Set AI Tasks Editor Password` | Set the password of the non-admin demo editor `redakteur_ki` to the `TYPO3_BE_EDITOR_KI_PASSWORD` secret (run once after a fresh install or reset) |
-| `Remote Diagnostics` | Read-only host/DB snapshot, output encrypted with `DIAG_PASSPHRASE` |
+| `Remote Diagnostics` | Read-only host/DB snapshot, output encrypted with `DIAG_PASSPHRASE`; counts, identifiers and versions print in plain text, among them the checks after an update (nr-repurpose job columns, `extension:setup failed` in the web container log, nr-repurpose timeout-rule warnings, installed netresearch package versions) |
 | `Export DB Seed` | Produce a **sanitized** DB dump (API keys/secrets/logs stripped) as an encrypted artifact for review before committing |
 | `Host Maintenance` | Deeper disk reclaim (all unused images + build cache; never volumes) with `df` before/after |
 
