@@ -8,7 +8,7 @@ x-logging: &default-logging
 
 services:
   web:
-    image: ghcr.io/netresearch/typo3-demo:${TYPO3_DEMO_IMAGE_TAG:-latest}
+    image: ghcr.io/lufox-digital/typo3-demo:${TYPO3_DEMO_IMAGE_TAG:-latest}
     build:
       context: .
       dockerfile: docker/web/Dockerfile
@@ -71,7 +71,7 @@ services:
   # after its time/memory limits and on fatal errors — the restart policy
   # recycles it either way, with Docker-visible backoff on crash loops.
   worker:
-    image: ghcr.io/netresearch/typo3-demo:${TYPO3_DEMO_IMAGE_TAG:-latest}
+    image: ghcr.io/lufox-digital/typo3-demo:${TYPO3_DEMO_IMAGE_TAG:-latest}
     logging: *default-logging
     depends_on:
       web:
@@ -134,7 +134,7 @@ services:
   # scheduler task, so a loop runs the command every 15 minutes. Each run is killed after
   # ten minutes, so a blocked database call cannot stop all later runs.
   chat-cleanup:
-    image: ghcr.io/netresearch/typo3-demo:${TYPO3_DEMO_IMAGE_TAG:-latest}
+    image: ghcr.io/lufox-digital/typo3-demo:${TYPO3_DEMO_IMAGE_TAG:-latest}
     logging: *default-logging
     depends_on:
       web:
@@ -194,7 +194,7 @@ services:
   # being down costs a boot and nothing else. A deploy lets a running turn finish
   # within stop_grace_period.
   chat-worker:
-    image: ghcr.io/netresearch/typo3-demo:${TYPO3_DEMO_IMAGE_TAG:-latest}
+    image: ghcr.io/lufox-digital/typo3-demo:${TYPO3_DEMO_IMAGE_TAG:-latest}
     logging: *default-logging
     depends_on:
       web:
@@ -255,7 +255,7 @@ services:
   # post goes through the real webhook and reaches no social network. On localhost
   # the URL stays empty and the command only logs how many posts are due.
   social-publish:
-    image: ghcr.io/netresearch/typo3-demo:${TYPO3_DEMO_IMAGE_TAG:-latest}
+    image: ghcr.io/lufox-digital/typo3-demo:${TYPO3_DEMO_IMAGE_TAG:-latest}
     logging: *default-logging
     depends_on:
       web:
@@ -318,7 +318,7 @@ services:
   # host reboot Docker restarts this container without waiting for web, so a
   # failed run retries after five minutes instead of a day.
   vector-compact:
-    image: ghcr.io/netresearch/typo3-demo:${TYPO3_DEMO_IMAGE_TAG:-latest}
+    image: ghcr.io/lufox-digital/typo3-demo:${TYPO3_DEMO_IMAGE_TAG:-latest}
     logging: *default-logging
     depends_on:
       web:
@@ -388,7 +388,7 @@ services:
   # The scheduler replaced the former `llm-agent-worker` loop: two executors of
   # the same queue would make it impossible to tell which one picked a run up.
   scheduler:
-    image: ghcr.io/netresearch/typo3-demo:${TYPO3_DEMO_IMAGE_TAG:-latest}
+    image: ghcr.io/lufox-digital/typo3-demo:${TYPO3_DEMO_IMAGE_TAG:-latest}
     logging: *default-logging
     depends_on:
       web:
@@ -453,7 +453,7 @@ services:
   # No scheduler task is seeded for it, so a loop runs the command once a day and
   # after every deploy, the way vector-compact does.
   alt-text-batch:
-    image: ghcr.io/netresearch/typo3-demo:${TYPO3_DEMO_IMAGE_TAG:-latest}
+    image: ghcr.io/lufox-digital/typo3-demo:${TYPO3_DEMO_IMAGE_TAG:-latest}
     logging: *default-logging
     depends_on:
       web:

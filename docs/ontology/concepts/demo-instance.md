@@ -45,4 +45,4 @@ flowchart LR
 | `uses` | [Database](database.md) | `compose.yml` | `- typo3-db-v2:/var/lib/mysql` | asserted |
 | `uses` | [Cache](cache.md) | `compose.yml` | `image: valkey/valkey:` | asserted |
 | `uses` | [Proxy](proxy.md) | `compose.yml` | `image: dhi.io/caddy:` | asserted |
-| `implementedBy` | `compose.yml` | `compose.yml` | `services: web: image: ghcr.io/netresearch/typo3-demo:${TYPO3_DEMO_IMAGE_TAG:-latest}` | asserted |
+| `implementedBy` | `compose.yml` | `compose.yml` | `services: web: image: ghcr.io/lufox-digital/typo3-demo:${TYPO3_DEMO_IMAGE_TAG:-latest}` | asserted |
