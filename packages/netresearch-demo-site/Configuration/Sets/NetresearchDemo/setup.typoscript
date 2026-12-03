@@ -112,17 +112,17 @@ page {
             inLanguage.data = sitelanguage:locale:languageCode
             description = A live TYPO3 v14 instance demonstrating the Netresearch extension suite. Each extension has its own page with a worked, runnable example.
             publisher = SCHEMA
-            publisher.id = https://www.netresearch.de/#organization
+            publisher.id = https://www.lufox.de/#organization
         }
     }
 
     9301 = SCHEMA
     9301 {
         type = Organization
-        id = https://www.netresearch.de/#organization
+        id = https://www.lufox.de/#organization
         properties {
             name = Lufox Digital GmbH
-            url = https://www.netresearch.de/
+            url = https://www.lufox.de/
             logo = SCHEMA
             logo {
                 type = ImageObject

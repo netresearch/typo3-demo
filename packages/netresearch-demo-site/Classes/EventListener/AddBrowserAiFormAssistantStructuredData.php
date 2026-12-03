@@ -30,7 +30,7 @@ final readonly class AddBrowserAiFormAssistantStructuredData
 {
     private const PAGE_UID = 9004;
     private const PAGE_PATH = 'extensions/browser-ai-form-assistant';
-    private const ORGANIZATION_ID = 'https://www.netresearch.de/#organization';
+    private const ORGANIZATION_ID = 'https://www.lufox.de/#organization';
 
     /**
      * name => text, in the order the page lists them.
