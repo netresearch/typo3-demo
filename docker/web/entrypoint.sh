@@ -136,7 +136,7 @@ return [
         'reverseProxyIP' => '*',
         'reverseProxyHeaderMultiValue' => 'first',
         'reverseProxySSL' => '*',
-        'sitename' => 'Netresearch TYPO3 Demo',
+        'sitename' => 'Lufox TYPO3 Demo',
         'caching' => [
             'cacheConfigurations' => [
                 'hash' => [
@@ -460,6 +460,24 @@ if [ -f config/system/settings.php ]; then
         }
         echo "additional.php: processed images are converted to webp." . PHP_EOL;
     ' || echo "WARNING: failed to write the GFX block to additional.php" >&2
+fi
+
+# The site name shown in the backend. The settings.php heredoc above sets it
+# on first boot only, so an instance that already exists would keep the old
+# name; this block is rewritten on every boot.
+if [ -f config/system/settings.php ]; then
+    php -r "$MANAGED_BLOCK_PHP"'
+        $f = "config/system/additional.php";
+        $begin = "// >>> sitename (managed by entrypoint, do not edit this block)";
+        $end   = "// <<< sitename";
+        $block = $begin . "\n"
+            . "\$GLOBALS[\"TYPO3_CONF_VARS\"][\"SYS\"][\"sitename\"] = \"Lufox TYPO3 Demo\";\n"
+            . $end;
+        if (!write_managed_block($f, $begin, $end, $block)) {
+            exit(1);
+        }
+        echo "additional.php: SYS.sitename=Lufox TYPO3 Demo." . PHP_EOL;
+    ' || echo "WARNING: failed to write the sitename block to additional.php" >&2
 fi
 
 # Run TYPO3 in the Europe/Berlin time zone. PHP in the image has no

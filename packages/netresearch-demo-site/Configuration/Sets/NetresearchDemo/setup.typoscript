@@ -30,7 +30,7 @@ page {
     meta {
         description.data = page:abstract // page:subtitle
         description.ifEmpty = A live TYPO3 v14 instance demonstrating the Netresearch extension suite — each extension on its own page, with a worked example you can run.
-        author = Netresearch DTT GmbH
+        author = Lufox Digital GmbH
 
         # `robots` is deliberately absent. It used to read NOINDEX,NOFOLLOW,
         # which made this instance invisible and every other SEO setting inert.
@@ -87,7 +87,7 @@ page {
         twitter:image.data = getIndpEnv:TYPO3_SITE_URL
         twitter:image.noTrimWrap = ||og-card.png|
 
-        theme-color = #2F99A4
+        theme-color = #2563EB
     }
 
     # Structured data (brotkrueml/schema). A SCHEMA object prints nothing; it
@@ -108,21 +108,21 @@ page {
         id.noTrimWrap = ||#website|
         properties {
             url.data = getIndpEnv:TYPO3_SITE_URL
-            name = Netresearch TYPO3 Demo
+            name = Lufox TYPO3 Demo
             inLanguage.data = sitelanguage:locale:languageCode
             description = A live TYPO3 v14 instance demonstrating the Netresearch extension suite. Each extension has its own page with a worked, runnable example.
             publisher = SCHEMA
-            publisher.id = https://www.netresearch.de/#organization
+            publisher.id = https://www.lufox.de/#organization
         }
     }
 
     9301 = SCHEMA
     9301 {
         type = Organization
-        id = https://www.netresearch.de/#organization
+        id = https://www.lufox.de/#organization
         properties {
-            name = Netresearch DTT GmbH
-            url = https://www.netresearch.de/
+            name = Lufox Digital GmbH
+            url = https://www.lufox.de/
             logo = SCHEMA
             logo {
                 type = ImageObject
