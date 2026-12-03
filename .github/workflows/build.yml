@@ -280,7 +280,7 @@ jobs:
           # A description that is only the site name is what this replaced; it
           # must not come back through an empty fallback chain.
           desc=$(grep -oiE '<meta[^>]+name="description"[^>]*>' <<<"$html" | head -1)
-          case "$desc" in *'content="Netresearch TYPO3 Demo"'*) fail "description fell back to the bare site name: $desc";; esac
+          case "$desc" in *'content="Lufox TYPO3 Demo"'*) fail "description fell back to the bare site name: $desc";; esac
 
           # og:image must be absolute — a relative value is silently useless.
           grep -oiE '<meta[^>]+property="og:image"[^>]*>' <<<"$html" | grep -q 'content="https\?://' \

@@ -136,7 +136,7 @@ return [
         'reverseProxyIP' => '*',
         'reverseProxyHeaderMultiValue' => 'first',
         'reverseProxySSL' => '*',
-        'sitename' => 'Netresearch TYPO3 Demo',
+        'sitename' => 'Lufox TYPO3 Demo',
         'caching' => [
             'cacheConfigurations' => [
                 'hash' => [
