@@ -4492,16 +4492,16 @@
         },
         {
             "name": "netresearch/nr-vault",
-            "version": "v1.12.0",
+            "version": "v1.13.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/netresearch/t3x-nr-vault.git",
-                "reference": "074d2a0f0baddceff74ec021fbc25be2ed2e1ce9"
+                "reference": "d815085a16a9e0506c1e9d6659cb11c63a033a27"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/netresearch/t3x-nr-vault/zipball/074d2a0f0baddceff74ec021fbc25be2ed2e1ce9",
-                "reference": "074d2a0f0baddceff74ec021fbc25be2ed2e1ce9",
+                "url": "https://api.github.com/repos/netresearch/t3x-nr-vault/zipball/d815085a16a9e0506c1e9d6659cb11c63a033a27",
+                "reference": "d815085a16a9e0506c1e9d6659cb11c63a033a27",
                 "shasum": ""
             },
             "require": {
@@ -4538,7 +4538,7 @@
                     "Package": {
                         "providesPackages": []
                     },
-                    "version": "1.12.0",
+                    "version": "1.13.0",
                     "web-dir": ".Build/web",
                     "extension-key": "nr_vault"
                 },
@@ -4584,8 +4584,8 @@
                 "issues": "https://github.com/netresearch/t3x-nr-vault/issues",
                 "source": "https://github.com/netresearch/t3x-nr-vault"
             },
-            "time": "2026-11-29T01:08:20+00:00",
-            "published-time": "2026-11-29T01:26:17+00:00"
+            "time": "2026-11-30T15:47:12+00:00",
+            "published-time": "2026-11-30T17:01:38+00:00"
         },
         {
             "name": "netresearch/rte-ckeditor-image",
