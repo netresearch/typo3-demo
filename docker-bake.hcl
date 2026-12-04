@@ -3,7 +3,7 @@ group "default" {
 }
 
 variable "REGISTRY" {
-  default = "ghcr.io/netresearch"
+  default = "ghcr.io/lufox-digital"
 }
 
 variable "TAG" {

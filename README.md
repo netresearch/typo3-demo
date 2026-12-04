@@ -100,7 +100,7 @@ docker run -d --name t3web --network t3net \
   -e MARIADB_HOST=t3db -e MARIADB_DATABASE=typo3 -e MARIADB_USER=typo3 -e MARIADB_PASSWORD=typo3 \
   -e TYPO3_CONTEXT=Production -e TYPO3_DOMAIN=localhost -e TYPO3_SITE_BASE=/ \
   -e TYPO3_ENCRYPTION_KEY="$(openssl rand -hex 32)" \
-  -p 127.0.0.1:<free port>:80 ghcr.io/netresearch/typo3-demo:latest
+  -p 127.0.0.1:<free port>:80 ghcr.io/lufox-digital/typo3-demo:latest
 while [ "$(docker inspect -f '{{.State.Health.Status}}' t3web)" = starting ]; do sleep 5; done
 curl -H 'Host: localhost' http://127.0.0.1:<free port>/
 ```
@@ -1018,10 +1018,10 @@ Every image pushed from `main` carries a CycloneDX SBOM as a signed GitHub
 attestation. Verifying it needs two flags that are easy to miss:
 
 ```console
-$ gh attestation verify oci://ghcr.io/netresearch/typo3-demo:latest \
-    --repo netresearch/typo3-demo \
+$ gh attestation verify oci://ghcr.io/lufox-digital/typo3-demo:latest \
+    --repo lufox-digital/typo3-demo \
     --predicate-type https://cyclonedx.org/bom \
-    --signer-repo netresearch/.github
+    --signer-repo lufox-digital/.github
 ```
 
 Without them the command fails, and it fails in a way that reads like the

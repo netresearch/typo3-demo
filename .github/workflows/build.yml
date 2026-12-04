@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   build:
-    uses: netresearch/.github/.github/workflows/build-container-bake.yml@main
+    uses: lufox-digital/.github/.github/workflows/build-container-bake.yml@main
     permissions:
       contents: read
       packages: write
@@ -47,7 +47,7 @@ jobs:
       COMPOSER_AUTH: '{"github-oauth": {"github.com": "${{ secrets.GITHUB_TOKEN }}"}, "gitlab-token": {"git.netresearch.de": "${{ secrets.GITLAB_COMPOSER_TOKEN }}"}}'
 
   # GitHub-issued SBOM attestation on top of the Cosign one, verifiable with
-  # `gh attestation verify oci://<image>@<digest> --owner netresearch`. Separate
+  # `gh attestation verify oci://<image>@<digest> --owner lufox-digital`. Separate
   # reusable because it needs `attestations: write`, which build-container-bake
   # deliberately does not require. Guarded by the same condition as the `push`
   # input above: without a pushed image there is no digest to attest, and the
@@ -56,7 +56,7 @@ jobs:
     needs: build
     # Same condition as the push input above — a dispatch rebuild pushes too.
     if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
-    uses: netresearch/.github/.github/workflows/attest-sbom.yml@main
+    uses: lufox-digital/.github/.github/workflows/attest-sbom.yml@main
     permissions:
       contents: read
       packages: write
@@ -141,7 +141,7 @@ jobs:
       # this run reads and a second writer buys nothing.
       #
       # GIT_SHA stays unset, so the HCL emits exactly one tag,
-      # ghcr.io/netresearch/typo3-demo:latest — the tag compose.yml resolves.
+      # ghcr.io/lufox-digital/typo3-demo:latest — the tag compose.yml resolves.
       - name: Build the image under test
         if: github.event_name == 'pull_request'
         env:
@@ -169,7 +169,7 @@ jobs:
             --set web.platform=linux/amd64 \
             --set web.cache-to= \
             --load
-          docker image inspect ghcr.io/netresearch/typo3-demo:latest >/dev/null
+          docker image inspect ghcr.io/lufox-digital/typo3-demo:latest >/dev/null
 
       - name: Start services
         env:

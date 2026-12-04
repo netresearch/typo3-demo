@@ -86,8 +86,8 @@ jobs:
             # Fails loudly when Build published no image for this commit (a
             # failed or skipped Build): run Build for it, then deploy.
             export TYPO3_DEMO_IMAGE_TAG="sha-$DEPLOY_SHA"
-            docker pull "ghcr.io/netresearch/typo3-demo:$TYPO3_DEMO_IMAGE_TAG" \
-              || { echo "::error::no image ghcr.io/netresearch/typo3-demo:$TYPO3_DEMO_IMAGE_TAG - run Build for this commit"; exit 1; }
+            docker pull "ghcr.io/lufox-digital/typo3-demo:$TYPO3_DEMO_IMAGE_TAG" \
+              || { echo "::error::no image ghcr.io/lufox-digital/typo3-demo:$TYPO3_DEMO_IMAGE_TAG - run Build for this commit"; exit 1; }
             # compose.yml reads the tag from .env, so a later `compose up` -
             # after a reboot or from the Maintenance workflow - keeps this
             # image instead of switching to whatever :latest is by then.
