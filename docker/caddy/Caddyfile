@@ -45,10 +45,15 @@
     }
 }
 
-# TYPO3_DOMAIN_ALIASES: further names of the main site. Its base is "/", so
-# TYPO3 serves it on any host listed in TYPO3_ADDITIONAL_DOMAINS.
-{$TYPO3_DOMAIN:localhost} {$TYPO3_DOMAIN_ALIASES:typo3-demo.lufox.de} {
+{$TYPO3_DOMAIN:localhost} {
     import typo3 {hostport}
+}
+
+# TYPO3_DOMAIN_ALIASES: further names of the main site. TYPO3 gets
+# TYPO3_DOMAIN for them: a host's .env may set TYPO3_SITE_BASE to an absolute
+# URL (production does), and then no other host matches the site.
+{$TYPO3_DOMAIN_ALIASES:typo3-demo.lufox.de} {
+    import typo3 {$TYPO3_DOMAIN:localhost}
 }
 
 # Falkenquell (NRMARKETING-1485), the second site of this instance, behind basic

@@ -856,22 +856,21 @@ on stderr, and `config/sites/falkenquell` has to follow any page that moved.
 volume through the fileadmin sync in `entrypoint.sh`. The forms are
 `form_definition` records in the seed, not YAML files.
 
-**Domain.** `TYPO3_ADDITIONAL_DOMAINS` (default `ai-demo.netresearch.de
-typo3-demo.lufox.de`) adds hosts to `trustedHostsPattern` through a managed
-block in `config/system/additional.php` on every boot; `settings.php` only
-gets its pattern on first boot. Caddy serves `FALKENQUELL_DOMAIN` (default
-`ai-demo.netresearch.de`) with the proxy settings of the main site, plus basic
-auth.
+**Domain.** `TYPO3_ADDITIONAL_DOMAINS` (default `ai-demo.netresearch.de`) adds
+hosts to `trustedHostsPattern` through a managed block in
+`config/system/additional.php` on every boot; `settings.php` only gets its
+pattern on first boot. Caddy serves `FALKENQUELL_DOMAIN` (same default) with
+the proxy settings of the main site, plus basic auth.
 
 **Further names.** Caddy also serves `TYPO3_DOMAIN_ALIASES` (default
 `typo3-demo.lufox.de`) for the main site and `FALKENQUELL_DOMAIN_ALIASES`
-(default `ai-demo.lufox.de`) for Falkenquell. The main site's base is `/`, so
-TYPO3 answers on the alias itself once it is in `TYPO3_ADDITIONAL_DOMAINS`. A
-TYPO3 site has a single base host (`baseVariants` select one base, not
-several), so Caddy hands every Falkenquell name to TYPO3 as
-`FALKENQUELL_DOMAIN` in `Host` and `X-Forwarded-Host`. Links TYPO3 builds as
-absolute URLs (canonical, hreflang, redirects) therefore name
-`FALKENQUELL_DOMAIN` on every alias.
+(default `ai-demo.lufox.de`) for Falkenquell. A TYPO3 site matches a single
+base host (`baseVariants` select one base, not several), and production sets
+`TYPO3_SITE_BASE` to an absolute URL in its `.env`. So Caddy hands an alias
+to TYPO3 as the site's own name (`TYPO3_DOMAIN` or `FALKENQUELL_DOMAIN`) in
+`Host` and `X-Forwarded-Host`, and the alias needs no entry in
+`TYPO3_ADDITIONAL_DOMAINS`. Links TYPO3 builds as absolute URLs (canonical,
+hreflang, redirects) therefore name that host on every alias.
 
 **Basic auth.** Two repository secrets, written into the host `.env` by
 `make update`:
