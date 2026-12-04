@@ -10,7 +10,7 @@
 
 # {args[0]} is the host TYPO3 sees, as Host and X-Forwarded-Host (TYPO3 reads
 # the latter, reverseProxyIP is '*'). A site that answers on its own name
-# passes {host}.
+# passes {hostport}, the host as the client sent it, port included.
 (typo3) {
     reverse_proxy web:80 {
         header_up Host {args[0]}
@@ -48,19 +48,28 @@
 # TYPO3_DOMAIN_ALIASES: further names of the main site. Its base is "/", so
 # TYPO3 serves it on any host listed in TYPO3_ADDITIONAL_DOMAINS.
 {$TYPO3_DOMAIN:localhost} {$TYPO3_DOMAIN_ALIASES:typo3-demo.lufox.de} {
-    import typo3 {host}
+    import typo3 {hostport}
 }
 
 # Falkenquell (NRMARKETING-1485), the second site of this instance, behind basic
 # auth until it is announced. The credentials come from the GitHub secrets
 # FALKENQUELL_BASIC_AUTH_USER and FALKENQUELL_BASIC_AUTH_HASH (a bcrypt hash,
 # `caddy hash-password`); compose.yml supplies a closed default for both.
-# FALKENQUELL_DOMAIN_ALIASES: further names of the site. A TYPO3 site has one
-# base host (baseVariants pick one base, not several), so TYPO3 gets
-# FALKENQUELL_DOMAIN for every name; absolute URLs it builds name that host.
-{$FALKENQUELL_DOMAIN:ai-demo.netresearch.de} {$FALKENQUELL_DOMAIN_ALIASES:ai-demo.lufox.de} {
+(falkenquell_auth) {
     basic_auth {
         {$FALKENQUELL_BASIC_AUTH_USER} {$FALKENQUELL_BASIC_AUTH_HASH}
     }
+}
+
+{$FALKENQUELL_DOMAIN:ai-demo.netresearch.de} {
+    import falkenquell_auth
+    import typo3 {hostport}
+}
+
+# FALKENQUELL_DOMAIN_ALIASES: further names of the site. A TYPO3 site has one
+# base host (baseVariants pick one base, not several), so TYPO3 gets
+# FALKENQUELL_DOMAIN for these names; absolute URLs it builds name that host.
+{$FALKENQUELL_DOMAIN_ALIASES:ai-demo.lufox.de} {
+    import falkenquell_auth
     import typo3 {$FALKENQUELL_DOMAIN:ai-demo.netresearch.de}
 }
