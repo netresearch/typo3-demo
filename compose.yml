@@ -29,9 +29,9 @@ services:
       TYPO3_CONTEXT: ${TYPO3_CONTEXT:-Development/Docker}
       TYPO3_DOMAIN: ${TYPO3_DOMAIN:-localhost}
       # Further hosts TYPO3 answers (space separated), added to
-      # trustedHostsPattern on every boot: the Falkenquell site and the main
-      # site's TYPO3_DOMAIN_ALIASES (see the caddy service).
-      TYPO3_ADDITIONAL_DOMAINS: ${TYPO3_ADDITIONAL_DOMAINS:-ai-demo.netresearch.de typo3-demo.lufox.de}
+      # trustedHostsPattern on every boot: the Falkenquell site. Caddy hands
+      # the *_DOMAIN_ALIASES names to TYPO3 as the site's own host.
+      TYPO3_ADDITIONAL_DOMAINS: ${TYPO3_ADDITIONAL_DOMAINS:-ai-demo.netresearch.de}
       TYPO3_SITE_BASE: ${TYPO3_SITE_BASE:-/}
       TYPO3_ENCRYPTION_KEY: ${TYPO3_ENCRYPTION_KEY:-}
       TYPO3_INSTALL_TOOL_PASSWORD: ${TYPO3_INSTALL_TOOL_PASSWORD:-joh316}
